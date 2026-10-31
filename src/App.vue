@@ -613,8 +613,8 @@
 </template>
 
 <script>
-const dashboardBaseUrl = (import.meta.env.VITE_DASHBOARD_BASE_URL || 'https://dashboard.zivo.one').replace(/\/$/, '')
-const testProductUrl = import.meta.env.VITE_TEST_PRODUCT_URL || 'https://test.zivo.one/'
+const dashboardBaseUrl = (window.__ZIVO_CONFIG__?.dashboardUrl || import.meta.env.VITE_DASHBOARD_BASE_URL || 'https://dashboard.zivo.one').replace(/\/$/, '')
+const testProductUrl = (window.__ZIVO_CONFIG__?.widgetUrl ? `${window.__ZIVO_CONFIG__.widgetUrl.replace(/\/$/, '')}/staging.html` : '') || import.meta.env.VITE_TEST_PRODUCT_URL || 'https://test.zivo.one/'
 
 export default {
   name: 'App',
