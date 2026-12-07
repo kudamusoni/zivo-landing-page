@@ -21,6 +21,7 @@ for (const repo of ["frontend"]) {
           PUBLIC_API_URL: "https://api.staging.example.com",
           PUBLIC_WIDGET_URL: "https://widget.staging.example.com",
           PUBLIC_DASHBOARD_URL: "https://dashboard.staging.example.com",
+          PUBLIC_DEMO_CONTACT_URL: "https://booking.example.com/zivo/demo",
         },
         encoding: "utf8",
       });
@@ -34,18 +35,24 @@ for (const repo of ["frontend"]) {
         context.window.__ZIVO_CONFIG__.apiUrl,
         "https://api.staging.example.com",
       );
+      assert.equal(
+        context.window.__ZIVO_CONFIG__.demoContactUrl,
+        "https://booking.example.com/zivo/demo",
+      );
       for (const value of [
         'https://x/";alert(1)//',
         "https://user:secret@example.com",
         "https://x/?secret=abc",
         "javascript:alert(1)",
       ]) {
-        r = spawnSync("sh", [script], {
-          env: { ...process.env, ZIVO_HTML_ROOT: dir, PUBLIC_API_URL: value },
-          encoding: "utf8",
-        });
-        assert.notEqual(r.status, 0);
-        assert.doesNotMatch(r.stderr, /secret=abc|user:secret/);
+        for (const key of ["PUBLIC_API_URL", "PUBLIC_DEMO_CONTACT_URL"]) {
+          r = spawnSync("sh", [script], {
+            env: { ...process.env, ZIVO_HTML_ROOT: dir, [key]: value },
+            encoding: "utf8",
+          });
+          assert.notEqual(r.status, 0);
+          assert.doesNotMatch(r.stderr, /secret=abc|user:secret/);
+        }
       }
     } finally {
       rmSync(dir, { recursive: true, force: true });

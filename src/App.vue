@@ -10,7 +10,7 @@
           <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-950 text-sm font-semibold text-white">Z</div>
           <div>
             <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-950">Zivo</p>
-            <p class="hidden text-xs text-slate-500 sm:block">AI enquiry qualification for valuation-led businesses</p>
+            <p class="hidden text-xs text-slate-500 sm:block">For auction houses</p>
           </div>
         </div>
         <div class="hidden items-center gap-8 text-sm text-slate-600 md:flex">
@@ -40,21 +40,25 @@
       <section class="shell section pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pb-18 lg:pt-18">
         <div class="grid gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1fr)_35rem] lg:items-start lg:gap-14">
           <div class="max-w-2xl">
-            <p class="text-sm font-medium uppercase tracking-[0.26em] text-stone-500" data-reveal style="--reveal-delay: 80ms;">
-              AI enquiry qualification for valuation-led businesses
-            </p>
             <h1 class="font-serif mt-6 max-w-3xl text-balance text-[2.7rem] font-medium tracking-tight text-slate-950 sm:mt-8 sm:text-6xl lg:text-[4.6rem] lg:leading-[0.96]" data-reveal style="--reveal-delay: 160ms;">
-              Stop wasting hours chasing incomplete valuation enquiries.
+              Enquiry and appraisal management for auction houses.
             </h1>
             <p class="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:mt-6 sm:text-xl sm:leading-8" data-reveal style="--reveal-delay: 240ms;">
-              Customers rarely provide everything your team needs. Zivo asks the right questions, identifies products, captures missing details and delivers every enquiry ready for review.
+              Answer common questions, collect appraisal photos and customer details, and route enquiries to the right location so staff can assign the work.
             </p>
-            <div class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:gap-4" data-reveal style="--reveal-delay: 320ms;">
+            <div class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4" data-reveal style="--reveal-delay: 320ms;">
+              <a
+                v-if="demoContactUrl"
+                :href="demoContactUrl"
+                class="inline-flex items-center justify-center rounded-full border border-stone-300 bg-white/90 px-6 py-3 text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:border-stone-400 hover:text-slate-950"
+              >
+                Book a demo
+              </a>
               <a
                 :href="testProductUrl"
                 class="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-slate-800"
               >
-                Launch demo
+                Try the product demo
               </a>
               <a
                 href="#pricing"
@@ -103,7 +107,7 @@
                     <div class="flex items-center justify-between gap-3">
                       <div>
                         <p class="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">Qualified valuation case</p>
-                        <p class="mt-1 text-sm font-medium text-slate-900">Everything your team needs is already attached to the case.</p>
+                        <p class="mt-1 text-sm font-medium text-slate-900">Submitted details and photos stay with the enquiry.</p>
                       </div>
                       <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rose-200 bg-white px-2 py-1 text-[11px] font-semibold text-rose-700 shadow-sm">
                         <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
@@ -180,7 +184,7 @@
           <div class="max-w-md" data-reveal>
             <p class="text-sm font-medium uppercase tracking-[0.24em] text-stone-500">Why teams buy it</p>
             <h2 class="font-serif mt-6 text-4xl font-medium tracking-tight text-slate-950 sm:text-5xl">
-              Stop wasting time on incomplete enquiries.
+              Collect the details your valuers need to review enquiries.
             </h2>
           </div>
 
@@ -512,7 +516,7 @@
               Choose the plan that fits your workflow.
             </h2>
             <p class="mt-5 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              Price around the qualification workflow, not just the chatbot. Start with the demo, then move to the setup that fits your volume and review process.
+              Try the product demo to see how Zivo handles appraisal enquiries and staff review.
             </p>
           </div>
 
@@ -585,7 +589,14 @@
                 :href="testProductUrl"
                 class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-slate-950 transition hover:-translate-y-0.5"
               >
-                Launch demo
+                Try the product demo
+              </a>
+              <a
+                v-if="demoContactUrl"
+                :href="demoContactUrl"
+                class="inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:border-white"
+              >
+                Book a demo
               </a>
               <a
                 href="#pricing"
@@ -615,6 +626,7 @@
 <script>
 const dashboardBaseUrl = (window.__ZIVO_CONFIG__?.dashboardUrl || import.meta.env.VITE_DASHBOARD_BASE_URL || 'https://dashboard.zivo.one').replace(/\/$/, '')
 const testProductUrl = (window.__ZIVO_CONFIG__?.widgetUrl ? `${window.__ZIVO_CONFIG__.widgetUrl.replace(/\/$/, '')}/staging.html` : '') || import.meta.env.VITE_TEST_PRODUCT_URL || 'https://test.zivo.one/'
+const demoContactUrl = window.__ZIVO_CONFIG__?.demoContactUrl || import.meta.env.VITE_DEMO_CONTACT_URL || ''
 
 export default {
   name: 'App',
@@ -630,6 +642,7 @@ export default {
       registerUrl: `${dashboardBaseUrl}/register`,
       loginUrl: `${dashboardBaseUrl}/login`,
       testProductUrl,
+      demoContactUrl,
       chatMessages: [
         {
           role: 'assistant',
@@ -684,39 +697,39 @@ export default {
       outcomeGroups: [
         {
           kicker: 'Qualify',
-          title: 'Collect complete information before a human ever gets involved.',
-          copy: 'Use the assistant to remove the repetitive first step from your team.',
+          title: 'Collect photos and key details up front.',
+          copy: 'Ask for the information your valuers need to start reviewing an appraisal.',
           features: ['AI conversations', 'Dynamic questioning', 'Image identification'],
         },
         {
           kicker: 'Organise',
-          title: 'Every enquiry becomes structured.',
-          copy: 'Keep the conversation, product context and lead details attached to the same case.',
+          title: 'Keep appraisal details together.',
+          copy: 'Keep the conversation, product context and customer details with the enquiry.',
           features: ['Lead management', 'Conversation history', 'Product matching'],
         },
         {
           kicker: 'Accelerate',
-          title: 'Spend your team’s time where it matters.',
-          copy: 'Push the highest-value enquiries to the top and support the team with better context.',
+          title: 'Review enquiries as a team.',
+          copy: 'Assign appraisal work and review submitted details alongside catalogue matches.',
           features: ['Dashboard', 'Valuations', 'Human review', 'Notifications'],
         },
       ],
       valuePoints: [
         {
-          title: 'Stop chasing customers for missing information.',
-          copy: 'Collect the model, era, photos and intent during the first conversation instead of in a string of follow-up emails.',
+          title: 'Ask common appraisal questions on your website.',
+          copy: 'Ask for details such as the maker, age, condition and photos during the conversation.',
         },
         {
-          title: 'Know which enquiries deserve your team’s attention.',
-          copy: 'Separate stronger valuation or product enquiries from weaker ones so the queue is easier to prioritise.',
+          title: 'Route enquiries to the right team.',
+          copy: 'Use location routing and staff assignment to give each enquiry a clear owner.',
         },
         {
-          title: 'Give your team confidence before they respond.',
-          copy: 'Provide product matches, structured details and pricing context before a member of staff steps in.',
+          title: 'Give valuers catalogue evidence to review.',
+          copy: 'Show likely matches and relevant pricing evidence when available. Staff decide what to use.',
         },
         {
-          title: 'Fit into the workflow you already have.',
-          copy: 'Keep human review where it matters and let Zivo handle the repetitive qualification steps around it.',
+          title: 'Keep your existing auction software.',
+          copy: 'Use Zivo for customer enquiries and appraisal review alongside your existing auction software.',
         },
       ],
       flowSteps: [
@@ -870,7 +883,7 @@ export default {
       faqs: [
         {
           question: 'Will this replace my valuation team?',
-          answer: 'No. Zivo gathers information and provides context so your experts spend less time on repetitive work and more time making informed decisions.',
+          answer: 'Your valuers remain responsible for reviewing requests and deciding what to tell customers. Zivo collects the details and brings relevant evidence into the review.',
         },
         {
           question: 'Can customers upload photos?',
@@ -878,7 +891,7 @@ export default {
         },
         {
           question: 'Can I use my own product data?',
-          answer: 'Yes. Upload your catalogue and historical sales so valuations are based on your own information.',
+          answer: 'Yes. Import catalogue records and historical sales to give your valuers more evidence to review.',
         },
         {
           question: 'What if AI is not confident?',
