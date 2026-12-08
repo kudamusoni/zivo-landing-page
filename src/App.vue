@@ -537,6 +537,7 @@
               :style="{ '--reveal-delay': `${index * 90}ms` }"
             >
               <h3 class="text-xl font-semibold tracking-tight text-slate-950">{{ plan.name }}</h3>
+              <p v-if="selfServeEnabled && plan.monthlyPrice" class="mt-2 text-2xl font-semibold text-slate-950">{{ plan.monthlyPrice }}</p>
               <p class="mt-2 text-sm leading-6 text-slate-600">{{ plan.copy }}</p>
               <ul class="mt-5 space-y-2 text-sm text-slate-600">
                 <li v-for="feature in plan.features" :key="feature" class="flex gap-2">
@@ -909,8 +910,9 @@ export default {
       ],
       pricingPlans: [
         {
-          name: 'Workspace subscription',
-          copy: 'Monthly billing for your team’s enquiry and appraisal workspace.',
+          name: 'Zivo Pro',
+          monthlyPrice: '£129 / month',
+          copy: 'Monthly rolling subscription for your enquiry and appraisal workspace. Access continues until the end of the current billing period when you cancel.',
           features: ['Enquiry capture', 'Appraisal review', 'Shared dashboard'],
         },
         {
