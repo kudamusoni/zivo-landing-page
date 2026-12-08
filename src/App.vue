@@ -911,7 +911,7 @@ export default {
       pricingPlans: [
         {
           name: 'Zivo Pro',
-          monthlyPrice: '£129 / month',
+          monthlyPrice: '£129/month',
           copy: 'Monthly rolling subscription for your enquiry and appraisal workspace. Access continues until the end of the current billing period when you cancel.',
           features: ['Enquiry capture', 'Appraisal review', 'Shared dashboard'],
         },
