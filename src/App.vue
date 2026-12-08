@@ -513,14 +513,22 @@
           <div class="max-w-md" data-reveal>
             <p class="text-sm font-medium uppercase tracking-[0.24em] text-stone-500">Pricing</p>
             <h2 class="font-serif mt-6 text-4xl font-medium tracking-tight text-slate-950 sm:text-5xl">
-              Choose the plan that fits your workflow.
+              Pricing for your workspace.
             </h2>
             <p class="mt-5 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
               Try the product demo to see how Zivo handles appraisal enquiries and staff review.
             </p>
+            <div v-if="selfServeEnabled" class="mt-6 flex flex-wrap items-center gap-4">
+              <a :href="purchaseRegisterUrl" class="inline-flex min-h-11 items-center rounded-full bg-slate-950 px-5 text-sm font-medium text-white hover:bg-slate-800">
+                Choose a subscription
+              </a>
+              <a :href="purchaseLoginUrl" class="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">
+                Sign in to buy
+              </a>
+            </div>
           </div>
 
-          <div class="grid gap-4 md:grid-cols-3">
+          <div class="grid gap-4 md:grid-cols-2">
             <article
               v-for="(plan, index) in pricingPlans"
               :key="plan.name"
@@ -528,9 +536,7 @@
               data-reveal
               :style="{ '--reveal-delay': `${index * 90}ms` }"
             >
-              <p class="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">{{ plan.kicker }}</p>
-              <h3 class="mt-3 text-xl font-semibold tracking-tight text-slate-950">{{ plan.name }}</h3>
-              <p class="mt-3 font-serif text-3xl font-medium tracking-tight text-slate-950">{{ plan.price }}</p>
+              <h3 class="text-xl font-semibold tracking-tight text-slate-950">{{ plan.name }}</h3>
               <p class="mt-2 text-sm leading-6 text-slate-600">{{ plan.copy }}</p>
               <ul class="mt-5 space-y-2 text-sm text-slate-600">
                 <li v-for="feature in plan.features" :key="feature" class="flex gap-2">
@@ -542,7 +548,7 @@
           </div>
         </div>
         <div class="mt-8 rounded-[1.4rem] border border-stone-300/80 bg-white/90 p-6 shadow-[0_10px_24px_rgba(15,23,42,0.05)]" data-reveal>
-          <p class="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">Every plan includes</p>
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">Workspace features</p>
           <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <div v-for="item in planInclusions" :key="item" class="flex gap-2 text-sm text-slate-700">
               <span class="mt-[0.4rem] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-950"></span>
@@ -641,6 +647,9 @@ export default {
       ],
       registerUrl: `${dashboardBaseUrl}/register`,
       loginUrl: `${dashboardBaseUrl}/login`,
+      selfServeEnabled: import.meta.env.VITE_SELF_SERVE_ENABLED === 'true',
+      purchaseRegisterUrl: `${dashboardBaseUrl}/register?redirect=%2Fpricing`,
+      purchaseLoginUrl: `${dashboardBaseUrl}/login?redirect=%2Fpricing`,
       testProductUrl,
       demoContactUrl,
       chatMessages: [
@@ -900,25 +909,14 @@ export default {
       ],
       pricingPlans: [
         {
-          kicker: 'Starter',
-          name: 'Starter',
-          price: 'From £99/mo',
-          copy: 'Perfect for testing AI qualification with real valuation enquiries.',
-          features: ['Lean qualification workflow', 'Dashboard access', 'Lead capture', 'Image identification'],
+          name: 'Workspace subscription',
+          copy: 'Monthly billing for your team’s enquiry and appraisal workspace.',
+          features: ['Enquiry capture', 'Appraisal review', 'Shared dashboard'],
         },
         {
-          kicker: 'Growth',
-          name: 'Growth',
-          price: 'From £249/mo',
-          copy: 'For teams handling valuation requests every day.',
-          features: ['Higher daily volume', 'Stronger routing', 'Review support', 'Operational dashboard'],
-        },
-        {
-          kicker: 'Enterprise',
-          name: 'Enterprise',
-          price: 'Custom',
-          copy: 'For complex workflows, higher volume and tailored rollout support.',
-          features: ['Custom workflow design', 'Advanced controls', 'Dedicated onboarding', 'Priority support'],
+          name: 'Tailored rollout',
+          copy: 'Speak to the team about a demonstration, rollout support or custom terms.',
+          features: ['Founder-led demo', 'Supported setup', 'Agreed subscription terms'],
         },
       ],
       planInclusions: [
