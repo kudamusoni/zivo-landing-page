@@ -518,35 +518,37 @@
             <p class="mt-5 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
               Try the product demo to see how Zivo handles appraisal enquiries and staff review.
             </p>
-            <div v-if="selfServeEnabled" class="mt-6 flex flex-wrap items-center gap-4">
-              <a :href="purchaseRegisterUrl" class="inline-flex min-h-11 items-center rounded-full bg-slate-950 px-5 text-sm font-medium text-white hover:bg-slate-800">
-                Choose a subscription
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+              <a
+                v-if="selfServeEnabled"
+                :href="purchaseRegisterUrl"
+                class="inline-flex min-h-11 items-center rounded-full bg-slate-950 px-5 text-sm font-medium text-white hover:bg-slate-800"
+              >
+                Get started
               </a>
-              <a :href="purchaseLoginUrl" class="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">
-                Sign in to buy
+              <a
+                :href="demoContactUrl || testProductUrl"
+                class="inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium"
+                :class="selfServeEnabled
+                  ? 'border border-stone-300 bg-white/90 text-slate-700 hover:border-stone-400 hover:text-slate-950'
+                  : 'bg-slate-950 text-white hover:bg-slate-800'"
+              >
+                {{ demoContactUrl ? 'Book a demo' : 'Try the product demo' }}
               </a>
             </div>
           </div>
 
-          <div class="grid gap-4 md:grid-cols-2">
-            <article
-              v-for="(plan, index) in pricingPlans"
-              :key="plan.name"
-              class="rounded-[1.4rem] border border-stone-300/80 bg-white/90 p-5 shadow-[0_10px_24px_rgba(15,23,42,0.05)]"
-              data-reveal
-              :style="{ '--reveal-delay': `${index * 90}ms` }"
-            >
-              <h3 class="text-xl font-semibold tracking-tight text-slate-950">{{ plan.name }}</h3>
-              <p v-if="selfServeEnabled && plan.monthlyPrice" class="mt-2 text-2xl font-semibold text-slate-950">{{ plan.monthlyPrice }}</p>
-              <p class="mt-2 text-sm leading-6 text-slate-600">{{ plan.copy }}</p>
-              <ul class="mt-5 space-y-2 text-sm text-slate-600">
-                <li v-for="feature in plan.features" :key="feature" class="flex gap-2">
-                  <span class="mt-[0.35rem] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-950"></span>
-                  <span>{{ feature }}</span>
-                </li>
-              </ul>
-            </article>
-          </div>
+          <article
+            class="rounded-[1.4rem] border border-stone-300/80 bg-white/90 p-5 shadow-[0_10px_24px_rgba(15,23,42,0.05)]"
+            data-reveal
+          >
+            <h3 class="text-xl font-semibold tracking-tight text-slate-950">Zivo Pro</h3>
+            <p class="mt-2 text-2xl font-semibold text-slate-950">£129/month</p>
+            <p class="mt-2 text-sm leading-6 text-slate-600">
+              Monthly rolling subscription for your enquiry and appraisal workspace. Access continues until the end of the current billing period when you cancel.
+            </p>
+            <p class="mt-2 text-sm leading-6 text-slate-600">No free trial. No VAT is charged.</p>
+          </article>
         </div>
         <div class="mt-8 rounded-[1.4rem] border border-stone-300/80 bg-white/90 p-6 shadow-[0_10px_24px_rgba(15,23,42,0.05)]" data-reveal>
           <p class="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">Workspace features</p>
@@ -650,7 +652,6 @@ export default {
       loginUrl: `${dashboardBaseUrl}/login`,
       selfServeEnabled: import.meta.env.VITE_SELF_SERVE_ENABLED === 'true',
       purchaseRegisterUrl: `${dashboardBaseUrl}/register?redirect=%2Fpricing`,
-      purchaseLoginUrl: `${dashboardBaseUrl}/login?redirect=%2Fpricing`,
       testProductUrl,
       demoContactUrl,
       chatMessages: [
@@ -906,19 +907,6 @@ export default {
         {
           question: 'What if AI is not confident?',
           answer: 'Zivo does not hide uncertainty. Low-confidence results are shown clearly and can be escalated for manual review.',
-        },
-      ],
-      pricingPlans: [
-        {
-          name: 'Zivo Pro',
-          monthlyPrice: '£129/month',
-          copy: 'Monthly rolling subscription for your enquiry and appraisal workspace. Access continues until the end of the current billing period when you cancel.',
-          features: ['Enquiry capture', 'Appraisal review', 'Shared dashboard'],
-        },
-        {
-          name: 'Tailored rollout',
-          copy: 'Speak to the team about a demonstration, rollout support or custom terms.',
-          features: ['Founder-led demo', 'Supported setup', 'Agreed subscription terms'],
         },
       ],
       planInclusions: [
