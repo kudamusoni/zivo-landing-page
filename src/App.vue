@@ -48,15 +48,14 @@
             </p>
             <div class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4" data-reveal style="--reveal-delay: 320ms;">
               <a
-                v-if="demoContactUrl"
                 :href="demoContactUrl"
-                class="inline-flex items-center justify-center rounded-full border border-stone-300 bg-white/90 px-6 py-3 text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:border-stone-400 hover:text-slate-950"
+                class="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-slate-800"
               >
-                Book a demo
+                Book a 20-minute demo
               </a>
               <a
                 :href="testProductUrl"
-                class="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-slate-800"
+                class="inline-flex min-h-11 items-center justify-center px-2 text-sm font-medium text-slate-700 underline underline-offset-4 hover:text-slate-950"
               >
                 Try the product demo
               </a>
@@ -516,7 +515,7 @@
               Pricing for your workspace.
             </h2>
             <p class="mt-5 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              Try the product demo to see how Zivo handles appraisal enquiries and staff review.
+              Book a walkthrough to see how Zivo captures appraisal enquiries and photos, routes them to the right team, and supports staff review.
             </p>
             <div class="mt-6 flex flex-wrap items-center gap-4">
               <a
@@ -527,13 +526,16 @@
                 Get started
               </a>
               <a
-                :href="demoContactUrl || testProductUrl"
+                :href="demoContactUrl"
                 class="inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium"
                 :class="selfServeEnabled
                   ? 'border border-stone-300 bg-white/90 text-slate-700 hover:border-stone-400 hover:text-slate-950'
                   : 'bg-slate-950 text-white hover:bg-slate-800'"
               >
-                {{ demoContactUrl ? 'Book a demo' : 'Try the product demo' }}
+                {{ selfServeEnabled ? 'Book a demo' : 'Book a 20-minute demo' }}
+              </a>
+              <a :href="testProductUrl" class="inline-flex min-h-11 items-center text-sm font-medium text-slate-700 underline underline-offset-4 hover:text-slate-950">
+                Try the product demo
               </a>
             </div>
           </div>
@@ -545,9 +547,9 @@
             <h3 class="text-xl font-semibold tracking-tight text-slate-950">Zivo Pro</h3>
             <p class="mt-2 text-2xl font-semibold text-slate-950">£129/month</p>
             <p class="mt-2 text-sm leading-6 text-slate-600">
-              Monthly rolling subscription for your enquiry and appraisal workspace. Access continues until the end of the current billing period when you cancel.
+              Monthly rolling subscription with no long-term commitment. If you cancel, access continues until the end of the paid period.
             </p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">No free trial. No VAT is charged.</p>
+            <p class="mt-2 text-sm leading-6 text-slate-600">No free trial.</p>
           </article>
         </div>
         <div class="mt-8 rounded-[1.4rem] border border-stone-300/80 bg-white/90 p-6 shadow-[0_10px_24px_rgba(15,23,42,0.05)]" data-reveal>
@@ -595,17 +597,16 @@
 
             <div class="flex flex-col gap-3 sm:flex-row sm:gap-4 lg:flex-col" data-reveal style="--reveal-delay: 140ms;">
               <a
-                :href="testProductUrl"
+                :href="demoContactUrl"
                 class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-slate-950 transition hover:-translate-y-0.5"
               >
-                Try the product demo
+                Book a 20-minute demo
               </a>
               <a
-                v-if="demoContactUrl"
-                :href="demoContactUrl"
-                class="inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:border-white"
+                :href="testProductUrl"
+                class="inline-flex min-h-11 items-center justify-center px-2 text-sm font-medium text-white underline underline-offset-4"
               >
-                Book a demo
+                Try the product demo
               </a>
               <a
                 href="#pricing"
@@ -635,7 +636,9 @@
 <script>
 const dashboardBaseUrl = (window.__ZIVO_CONFIG__?.dashboardUrl || import.meta.env.VITE_DASHBOARD_BASE_URL || 'https://dashboard.zivo.one').replace(/\/$/, '')
 const testProductUrl = (window.__ZIVO_CONFIG__?.widgetUrl ? `${window.__ZIVO_CONFIG__.widgetUrl.replace(/\/$/, '')}/staging.html` : '') || import.meta.env.VITE_TEST_PRODUCT_URL || 'https://test.zivo.one/'
-const demoContactUrl = window.__ZIVO_CONFIG__?.demoContactUrl || import.meta.env.VITE_DEMO_CONTACT_URL || ''
+const demoContactUrl = window.__ZIVO_CONFIG__?.demoContactUrl
+  || import.meta.env.VITE_DEMO_CONTACT_URL
+  || 'https://calendar.app.google/NaSVmgvFBqVDCCTv5'
 
 export default {
   name: 'App',
