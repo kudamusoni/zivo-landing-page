@@ -512,10 +512,11 @@
           <div class="max-w-md" data-reveal>
             <p class="text-sm font-medium uppercase tracking-[0.24em] text-stone-500">Pricing</p>
             <h2 class="font-serif mt-6 text-4xl font-medium tracking-tight text-slate-950 sm:text-5xl">
-              Pricing for your workspace.
+              Give valuers more time for appraisals.
             </h2>
-            <p class="mt-5 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              Book a walkthrough to see how Zivo captures appraisal enquiries and photos, routes them to the right team, and supports staff review.
+            <p class="mt-5 text-lg font-semibold text-slate-950">Zivo Pro · £129/month</p>
+            <p class="mt-2 text-sm leading-6 text-slate-600">
+              Monthly rolling subscription with no long-term commitment. If you cancel, access continues until the end of the paid period. No free trial.
             </p>
             <div class="mt-6 flex flex-wrap items-center gap-4">
               <a
@@ -544,22 +545,22 @@
             class="rounded-[1.4rem] border border-stone-300/80 bg-white/90 p-5 shadow-[0_10px_24px_rgba(15,23,42,0.05)]"
             data-reveal
           >
-            <h3 class="text-xl font-semibold tracking-tight text-slate-950">Zivo Pro</h3>
-            <p class="mt-2 text-2xl font-semibold text-slate-950">£129/month</p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">
-              Monthly rolling subscription with no long-term commitment. If you cancel, access continues until the end of the paid period.
-            </p>
-            <p class="mt-2 text-sm leading-6 text-slate-600">No free trial.</p>
+            <h3 class="text-xl font-semibold tracking-tight text-slate-950">Where your team saves time</h3>
+            <ul class="mt-2 divide-y divide-stone-200">
+              <li class="py-3">
+                <h4 class="font-semibold text-slate-950">Spend less time chasing details</h4>
+                <p class="mt-1 text-sm leading-6 text-slate-600">Collect item details, photos and contact information up front, so staff spend less time sending follow-up emails.</p>
+              </li>
+              <li class="py-3">
+                <h4 class="font-semibold text-slate-950">Cut down on enquiry handovers</h4>
+                <p class="mt-1 text-sm leading-6 text-slate-600">Route enquiries to the right location and keep the conversation and item evidence together in one workspace.</p>
+              </li>
+              <li class="pt-3">
+                <h4 class="font-semibold text-slate-950">Give valuers a head start</h4>
+                <p class="mt-1 text-sm leading-6 text-slate-600">Use suggested identifications and relevant catalogue records as a starting point. Valuers review the evidence and make the final call.</p>
+              </li>
+            </ul>
           </article>
-        </div>
-        <div class="mt-8 rounded-[1.4rem] border border-stone-300/80 bg-white/90 p-6 shadow-[0_10px_24px_rgba(15,23,42,0.05)]" data-reveal>
-          <p class="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">Workspace features</p>
-          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <div v-for="item in planInclusions" :key="item" class="flex gap-2 text-sm text-slate-700">
-              <span class="mt-[0.4rem] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-950"></span>
-              <span>{{ item }}</span>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -911,15 +912,6 @@ export default {
           question: 'What if AI is not confident?',
           answer: 'Zivo does not hide uncertainty. Low-confidence results are shown clearly and can be escalated for manual review.',
         },
-      ],
-      planInclusions: [
-        'AI conversations',
-        'Product identification',
-        'Structured lead capture',
-        'Dashboard',
-        'Human review',
-        'Conversation history',
-        'Email notifications',
       ],
     }
   },
